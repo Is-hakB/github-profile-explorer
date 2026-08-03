@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>devcard — GitHub Profile Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <span class="prompt">devcard</span>
+      <span class="cursor-line">explore any GitHub profile from the command line of the web</span>
+    </header>
+
+    <form id="searchForm" class="cmdline" autocomplete="off">
+      <span class="cmdline__prefix">$ git profile</span>
+      <input id="usernameInput" type="text" placeholder="octocat" aria-label="GitHub username" />
+      <button type="submit">run</button>
+    </form>
+
+    <section id="status" class="status" role="status" aria-live="polite"></section>
+
+    <section id="profile" class="profile hidden">
+      <div class="profile__card">
+        <img id="avatar" class="profile__avatar" alt="" />
+        <div class="profile__info">
+          <h1 id="name">—</h1>
+          <p id="login" class="muted mono">@—</p>
+          <p id="bio"></p>
+          <p id="location" class="muted"></p>
+          <a id="profileLink" href="#" target="_blank" rel="noopener" class="link">view on github.com →</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stats__item"><span id="repoCount">0</span><label>repos</label></div>
+        <div class="stats__item"><span id="followerCount">0</span><label>followers</label></div>
+        <div class="stats__item"><span id="followingCount">0</span><label>following</label></div>
+      </div>
+
+      <h2 class="section-title">// recent repositories</h2>
+      <div id="repoGrid" class="repo-grid"></div>
+    </section>
+  </main>
+
+  <footer class="credits">Powered by the public <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub REST API</a> — no auth token required for basic use.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
